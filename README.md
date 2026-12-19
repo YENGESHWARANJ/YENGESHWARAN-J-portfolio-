@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# Yengeshwaran J — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A premium, responsive personal portfolio for Yengeshwaran J, showcasing full-stack development, artificial intelligence and data science, internship experience, education, and creative visual work.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React.js
+- Vite
+- TypeScript
+- Framer Motion
+- React Router DOM
+- Lucide React
+- React Hook Form
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Cinematic full-screen hero
+- Centralized profile and project data
+- Responsive navigation and mobile menu
+- Interactive skills filters
+- Project showcase with repository links
+- Embedded AI Placement Portal demo
+- Career timeline and education timeline
+- Creative studio gallery placeholders
+- Validated contact form
+- Theme switch and custom cursor
 
-## Expanding the Oxlint configuration
+## Run Locally
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
