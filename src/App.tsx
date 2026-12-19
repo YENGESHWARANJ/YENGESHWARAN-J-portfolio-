@@ -132,21 +132,17 @@ function App() {
           <div className={`project-cover ${project.accent}`}>
             <div className="cover-grid"/><span>{project.kind}</span><strong>{project.number}</strong>
             <div className="dashboard-preview">
-              {project.number === '02' ? (
-                <iframe className="live-project-frame" src="http://localhost:4174/" title="AI-Powered Placement Portal live demo" />
-              ) : (
-                <>
-                  <div className="dash-top"><b>{project.number === '01' ? 'AURA / OS' : 'PROJECT / UI'}</b><i/><i/><i/></div>
-                  <div className="dash-body">
-                    <aside><span/><span/><span/><span/></aside>
-                    <main>
-                      <div className="dash-heading"><b>{project.number === '01' ? 'Academic overview' : 'Project overview'}</b><small>LIVE</small></div>
-                      <div className="dash-metrics"><div><span>Performance</span><b>{project.number === '01' ? '87%' : '92%'}</b></div><div><span>{project.number === '01' ? 'Students' : 'Candidates'}</span><b>{project.number === '01' ? '1.2K' : '840'}</b></div><div><span>{project.number === '01' ? 'Risk level' : 'Drives'}</span><b>{project.number === '01' ? 'LOW' : '18'}</b></div></div>
-                      <div className="dash-chart"><div className="chart-grid"/><span className="chart-a"/><span className="chart-b"/><span className="chart-c"/></div>
-                    </main>
-                  </div>
-                </>
-              )}
+              <>
+                <div className="dash-top"><b>{project.number === '01' ? 'AURA / OS' : project.number === '02' ? 'PLACEMENT / OS' : 'PROJECT / UI'}</b><i/><i/><i/></div>
+                <div className="dash-body">
+                  <aside><span/><span/><span/><span/></aside>
+                  <main>
+                    <div className="dash-heading"><b>{project.number === '01' ? 'Academic overview' : project.number === '02' ? 'Recruitment overview' : 'Project overview'}</b><small>PROJECT</small></div>
+                    <div className="dash-metrics"><div><span>{project.number === '01' ? 'Performance' : 'Candidates'}</span><b>{project.number === '01' ? '87%' : '840'}</b></div><div><span>{project.number === '01' ? 'Students' : 'Applications'}</span><b>{project.number === '01' ? '1.2K' : '1.4K'}</b></div><div><span>{project.number === '01' ? 'Risk level' : 'Drives'}</span><b>{project.number === '01' ? 'LOW' : '18'}</b></div></div>
+                    <div className="dash-chart"><div className="chart-grid"/><span className="chart-a"/><span className="chart-b"/><span className="chart-c"/></div>
+                  </main>
+                </div>
+              </>
             </div>
           </div>
           <div className="project-info"><p className="project-number">PROJECT / {project.number}</p><h3>{project.name}</h3><p className="project-desc">{project.description}</p><div className="tech-row">{project.technologies.map(t=> <span key={t}>{t}</span>)}</div><div className="feature-list">{project.features.map(f=> <span key={f}><CheckCircle2 size={13}/>{f}</span>)}</div><p className="project-status"><b>STATUS:</b> {project.status}</p><div className="project-actions">{project.github && <a className="btn small primary" href={project.github} target="_blank"><ExternalLink size={16}/> GITHUB</a>} {project.demo && <a className="btn small ghost" href={project.demo} target="_blank"><ExternalLink size={16}/> LIVE DEMO</a>}</div></div>
@@ -187,7 +183,7 @@ function App() {
           <form onSubmit={handleSubmit(submitForm)} noValidate>
             <div className="form-row">
               <label><span>NAME</span><input {...register('name',{required:'Please enter your name'})} placeholder="Your name"/></label>
-              <label><span>EMAIL</span><input {...register('email',{required:'Please enter your email',pattern:{value:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,message:'Enter a valid email'}})} placeholder="you@email.com"/></label>
+              <label><span>EMAIL</span><input {...register('email',{required:'Please enter a email',pattern:{value:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,message:'Enter a valid email'}})} placeholder="you@email.com"/></label>
             </div>
             <label><span>SUBJECT</span><input {...register('subject',{required:'Please enter a subject'})} placeholder="What would you like to discuss?"/></label>
             <label><span>MESSAGE</span><textarea {...register('message',{required:'Please enter a message',minLength:{value:10,message:'Message must be at least 10 characters'}})} placeholder="Tell me about your project..."/></label>

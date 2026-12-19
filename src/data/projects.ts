@@ -12,7 +12,7 @@ export const projects = [
     description: 'An intelligent campus recruitment platform concept connecting students, recruiters and placement officers.',
     technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'TypeScript'],
     features: ['Student dashboard and profile', 'Recruiter dashboard and job management', 'Placement drive management', 'Resume upload and resume builder', 'Application tracker and job recommendations', 'Mock and interview assessment flows', 'Analytics and career roadmap'],
-    status: 'Frontend build verified and runnable locally; backend services require database and API environment variables', github: 'https://github.com/YENGESHWARANJ/placement-portal-bit-1', demo: 'http://localhost:4174/', accent: 'cyan'
+    status: 'Frontend build verified and runnable locally; backend services require database and API environment variables', github: 'https://github.com/YENGESHWARANJ/placement-portal-bit-1', accent: 'cyan'
   },
   {
     number: '03', name: 'AI-Based E-Commerce Website', kind: 'OTHER PROJECT',
