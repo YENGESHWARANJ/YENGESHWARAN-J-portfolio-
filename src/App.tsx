@@ -1,17 +1,15 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, MotionConfig, useScroll, useSpring } from 'framer-motion'
 import { useForm } from 'react-hook-form'
-import { ArrowDown, ArrowUpRight, Download, Mail, MapPin, Menu, Moon, Phone, Sun, X, ExternalLink, CheckCircle2 } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Download, Film, Mail, MapPin, Menu, Moon, Phone, Play, Sparkles, Sun, X, ExternalLink, CheckCircle2 } from 'lucide-react'
 import { profile } from './data/profile'
 import { projects } from './data/projects'
 import { experience, education } from './data/experience'
 import { skillCategories } from './data/skills'
+import { creativeCategories, creativeWorks } from './data/creative'
+import type { CreativeCategory } from './data/creative'
 import './App.css'
 import './premium.css'
-import galleryPhotography from './assets/gallery-photography.svg'
-import galleryVideography from './assets/gallery-videography.svg'
-import galleryEditing from './assets/gallery-editing.svg'
-import galleryStory from './assets/gallery-story.svg'
 import profilePhoto from './assets/WhatsApp Image 2026-12-19 at 10.30.40 AM.jpeg'
 
 const navItems = ['Home','About','Skills','Projects','Experience','Creative Studio','Education','Contact']
@@ -23,10 +21,14 @@ function App() {
   const [active, setActive] = useState('home')
   const [light, setLight] = useState(false)
   const [skillFilter, setSkillFilter] = useState('All')
-  const [galleryFilter, setGalleryFilter] = useState('All')
+  const [galleryFilter, setGalleryFilter] = useState<'All' | CreativeCategory>('All')
+  const [selectedWorkIndex, setSelectedWorkIndex] = useState<number | null>(null)
+  const [slideDir, setSlideDir] = useState(1)
   const [submitted, setSubmitted] = useState(false)
   const [roleIndex, setRoleIndex] = useState(0)
   const [cursor, setCursor] = useState({ x: 0, y: 0 })
+  const { scrollYProgress } = useScroll()
+  const progressScaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 })
   const { register, handleSubmit, reset, formState: { errors } } = useForm<{name:string,email:string,subject:string,message:string}>()
 
   useEffect(() => {
@@ -53,15 +55,48 @@ function App() {
   }
 
   const submitForm = () => { setSubmitted(true); reset() }
-  const gallery = [
-    { title: 'Photography', category: 'Photography', type: 'photo', tall: true, image: galleryPhotography },
-    { title: 'Videography', category: 'Videography', type: 'video', image: galleryVideography },
-    { title: 'Visual Storytelling', category: 'Visual Storytelling', type: 'photo', wide: true, image: galleryStory },
-    { title: 'Video Editing', category: 'Video Editing', type: 'video', tall: true, image: galleryEditing },
-    { title: 'Digital Content', category: 'Digital Content Creation', type: 'photo', image: galleryStory },
-  ]
+  const filteredWorks = creativeWorks.filter(item => galleryFilter === 'All' || item.category === galleryFilter)
+  const selectedWork = selectedWorkIndex !== null ? filteredWorks[selectedWorkIndex] ?? null : null
 
-  return <div className={light ? 'site light' : 'site'}>
+  const openLightbox = (index: number) => {
+    setSlideDir(1)
+    setSelectedWorkIndex(index)
+  }
+  const closeLightbox = () => setSelectedWorkIndex(null)
+  const stepLightbox = (delta: number) => {
+    setSlideDir(delta >= 0 ? 1 : -1)
+    setSelectedWorkIndex(prev => {
+      if (prev === null || filteredWorks.length === 0) return prev
+      return (prev + delta + filteredWorks.length) % filteredWorks.length
+    })
+  }
+
+  useEffect(() => {
+    if (selectedWorkIndex === null) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const total = filteredWorks.length
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedWorkIndex(null)
+      if (total === 0) return
+      if (event.key === 'ArrowRight') {
+        setSlideDir(1)
+        setSelectedWorkIndex(prev => (prev === null ? prev : (prev + 1) % total))
+      }
+      if (event.key === 'ArrowLeft') {
+        setSlideDir(-1)
+        setSelectedWorkIndex(prev => (prev === null ? prev : (prev - 1 + total) % total))
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [selectedWorkIndex, filteredWorks.length])
+
+  return <MotionConfig reducedMotion="user"><div className={light ? 'site light' : 'site'}>
+    <motion.div className="scroll-progress" style={{ scaleX: progressScaleX }} />
     <motion.div className="cursor-dot" animate={{ x: cursor.x - 5, y: cursor.y - 5 }} transition={{ type:'tween', duration:.08 }} />
     <div className="grain"/><div className="orb orb-one"/><div className="orb orb-two"/>
     <nav className="navbar">
@@ -154,11 +189,122 @@ function App() {
         <div className="timeline">{experience.map((item,index)=> <motion.article key={item.company} initial={{opacity:0,x:-25}} whileInView={{opacity:1,x:0}} viewport={{once:true}} className="timeline-item"><div className="timeline-marker"><span>{String(index+1).padStart(2,'0')}</span></div><div className="timeline-card"><div className="timeline-card-top"><p>{item.start} — {item.end}</p><span className="completed-badge">✓ {item.status}</span></div><h3>{item.position}</h3><h4>{item.company}</h4>{item.location && <p className="company-location"><MapPin size={13}/>{item.location}</p>}<p className="company-description">{item.description}</p><div className="timeline-details"><div className="duration">{item.duration}</div>{item.website && <a className="company-link" href={item.website} target="_blank" rel="noreferrer">VISIT COMPANY <ExternalLink size={14}/></a>}</div><p className="responsibilities"><b>Responsibilities:</b> {item.responsibilities}</p></div></motion.article>)}</div>
       </section>
 
-      <section id="creative" className="section creative-section">
-        <div className="section-heading"><p>05 / CREATIVE STUDIO</p><h2>BEHIND<br/><em>THE LENS</em></h2></div>
-        <p className="studio-subtitle">“Capturing moments. Creating stories. Building visual experiences.”</p>
-        <div className="filter-row">{['All','Photography','Videography','Video Editing','Visual Storytelling','Digital Content Creation'].map(filter => <button key={filter} className={galleryFilter===filter?'active':''} onClick={() => setGalleryFilter(filter)}>{filter}</button>)}</div>
-        <div className="gallery-grid">{gallery.filter(item=>galleryFilter==='All'||item.category===galleryFilter).map((item,index)=> <motion.article layout key={item.title} className={`gallery-item ${item.tall?'tall':''} ${item.wide?'wide':''}`}><div className="placeholder-art"><img src={item.image} alt={`${item.title} portfolio placeholder`}/><span className="gallery-index">0{index+1}</span><div className="gallery-caption"><b>{item.title}</b><small>Portfolio placeholder</small></div></div><div className="gallery-meta"><span>{item.category}</span><ArrowUpRight size={18}/></div></motion.article>)}</div>
+      <section id="creative" className="section creative-section creative-showcase-section">
+        <motion.div
+          className="section-heading"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p>05 / CREATIVE STUDIO</p>
+          <h2>BEHIND<br/><em>THE LENS</em></h2>
+        </motion.div>
+        <div className="creative-intro-row">
+          <p className="studio-subtitle">“Capturing moments. Creating stories. Building visual experiences.”</p>
+          <div className="creative-stats" aria-label="Portfolio summary">
+            <span><b>{creativeWorks.length}</b> Works</span>
+            <span><b>{creativeWorks.filter(item => item.badge === 'Client Work').length}</b> Client Works</span>
+            <span><b>BIT · PPG · TervPro · BVLS</b> Clients</span>
+          </div>
+        </div>
+        <div className="filter-row creative-filter-row">
+          {creativeCategories.map(filter => {
+            const count = filter === 'All'
+              ? creativeWorks.length
+              : creativeWorks.filter(item => item.category === filter).length
+            const isActive = galleryFilter === filter
+            return (
+              <button
+                key={filter}
+                className={isActive ? 'active' : ''}
+                onClick={() => { setGalleryFilter(filter); setSelectedWorkIndex(null) }}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="creative-filter-pill"
+                    className="filter-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
+                <span className="filter-label">{filter}</span>
+                <span className="filter-count">{count}</span>
+              </button>
+            )
+          })}
+        </div>
+        {filteredWorks.length > 0 ? (
+          <motion.div layout className="creative-grid">
+            <AnimatePresence mode="popLayout">
+              {filteredWorks.map((item, index) => (
+                <motion.article
+                  layout
+                  key={item.id}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  whileHover={{ y: -6 }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 300,
+                    damping: 26,
+                    delay: Math.min(index * 0.035, 0.28),
+                  }}
+                  className={`creative-card ${item.featured ? 'is-featured' : ''}`}
+                >
+                  <button
+                    type="button"
+                    className="creative-card-trigger"
+                    onClick={() => openLightbox(index)}
+                    aria-label={`Preview ${item.title}`}
+                  >
+                    <div className={`creative-media ${item.surface === 'light' ? 'is-light' : 'is-dark'}`}>
+                      {item.mediaType === 'video' ? (
+                        <>
+                          <video
+                            src={item.src}
+                            poster={item.poster}
+                            muted
+                            playsInline
+                            preload="metadata"
+                          />
+                          <span className="creative-play-badge"><Play size={16} fill="currentColor"/></span>
+                        </>
+                      ) : (
+                        <img src={item.src} alt={`${item.title} — ${item.subtitle}`} loading="lazy"/>
+                      )}
+                      <span className="creative-sheen" aria-hidden="true"/>
+                      <span className="creative-index">{String(index + 1).padStart(2, '0')}</span>
+                      {item.badge && (
+                        <span className="creative-badge">
+                          {item.featured && <Sparkles size={10}/>}
+                          {item.badge}
+                        </span>
+                      )}
+                      <span className="creative-expand" aria-hidden="true"><ArrowUpRight size={16}/></span>
+                    </div>
+                    <div className="creative-card-body">
+                      <span className="creative-tag">{item.category}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.client}</p>
+                    </div>
+                  </button>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="creative-empty-state"
+          >
+            <div className="creative-empty-icon"><Film size={24}/></div>
+            <h3>Videos Coming Next</h3>
+            <p>This slot is ready for upcoming video edits, reels, and videography showcases.</p>
+          </motion.div>
+        )}
         <div className="editing-tools"><p>EDITING TOOLKIT</p>{['CapCut','Adobe Premiere Pro','Adobe Photoshop','Canva'].map(tool=><span key={tool}>{tool}</span>)}</div>
       </section>
 
@@ -195,6 +341,88 @@ function App() {
       </section>
     </main>
     <footer><button onClick={()=>scrollTo('Home')}><b>YENGESH<br/>WARAN J</b></button><p>I BUILD TECHNOLOGY.<br/>I CREATE EXPERIENCES.<br/><em>I TELL STORIES THROUGH VISUALS.</em></p><p>© 2026 Yengeshwaran J</p></footer>
-  </div>
+
+    <AnimatePresence>
+      {selectedWork && selectedWorkIndex !== null && (
+        <motion.div
+          className="lightbox-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={closeLightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedWork.title}
+        >
+          <motion.div
+            className="lightbox-dialog"
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1] }}
+            onClick={event => event.stopPropagation()}
+          >
+            <button type="button" className="lightbox-close" onClick={closeLightbox} aria-label="Close preview">
+              <X size={18}/>
+            </button>
+
+            <div className={`lightbox-media ${selectedWork.surface === 'light' ? 'is-light' : 'is-dark'}`}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedWork.id}
+                  className="lightbox-media-inner"
+                  initial={{ opacity: 0, x: slideDir * 28, scale: 0.98 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: slideDir * -28, scale: 0.98 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {selectedWork.mediaType === 'video' ? (
+                    <video src={selectedWork.src} poster={selectedWork.poster} controls autoPlay playsInline />
+                  ) : (
+                    <img src={selectedWork.src} alt={`${selectedWork.title} — ${selectedWork.subtitle}`}/>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+              {filteredWorks.length > 1 && (
+                <>
+                  <button type="button" className="lightbox-nav prev" onClick={() => stepLightbox(-1)} aria-label="Previous work">
+                    <ChevronLeft size={20}/>
+                  </button>
+                  <button type="button" className="lightbox-nav next" onClick={() => stepLightbox(1)} aria-label="Next work">
+                    <ChevronRight size={20}/>
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="lightbox-info">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedWork.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="lightbox-info-inner"
+                >
+                  <div className="lightbox-info-top">
+                    <span className="creative-tag">{selectedWork.category}</span>
+                    <span className="lightbox-counter">
+                      {String(selectedWorkIndex + 1).padStart(2, '0')} / {String(filteredWorks.length).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3>{selectedWork.title}</h3>
+                  <p className="lightbox-subtitle">{selectedWork.subtitle}</p>
+                  <p className="lightbox-client"><b>CLIENT / CONTEXT:</b> {selectedWork.client}</p>
+                  <p className="lightbox-description">{selectedWork.description}</p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  </div></MotionConfig>
 }
 export default App
