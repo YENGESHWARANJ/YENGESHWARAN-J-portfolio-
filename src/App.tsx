@@ -485,13 +485,17 @@ function App() {
                                 <video
                                   src={item.src}
                                   poster={item.poster}
+                                  autoPlay={Boolean(item.loop)}
+                                  loop={Boolean(item.loop)}
                                   muted
                                   playsInline
-                                  preload="metadata"
+                                  preload={item.loop ? 'auto' : 'metadata'}
                                 />
-                                <span className="work-play" aria-hidden="true">
-                                  <Play size={18} fill="currentColor" />
-                                </span>
+                                {!item.loop && (
+                                  <span className="work-play" aria-hidden="true">
+                                    <Play size={18} fill="currentColor" />
+                                  </span>
+                                )}
                               </>
                             ) : (
                               <img
@@ -879,7 +883,7 @@ function App() {
               aria-label={selectedWork.title}
             >
               <motion.div
-                className={`lightbox-dialog ${selectedWork.mediaType === 'video' ? 'is-video' : ''}`}
+                className={`lightbox-dialog ${selectedWork.mediaType === 'video' && !selectedWork.loop ? 'is-video' : ''}`}
                 initial={{ opacity: 0, scale: 0.95, y: 14 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -913,6 +917,8 @@ function App() {
                           poster={selectedWork.poster}
                           controls
                           autoPlay
+                          loop={Boolean(selectedWork.loop)}
+                          muted={Boolean(selectedWork.loop)}
                           playsInline
                         />
                       ) : (

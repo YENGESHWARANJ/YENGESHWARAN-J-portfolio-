@@ -44,6 +44,7 @@ export interface CreativeWork {
   surface?: 'dark' | 'light'
   badge?: string
   featured?: boolean
+  loop?: boolean
 }
 
 export const creativeCategories: ('All' | CreativeCategory)[] = [
@@ -202,6 +203,21 @@ export const creativeWorks: CreativeWork[] = [
       'Bold monochrome circular emblem combining arched ROVEX display lettering with a stylized classic scooter front silhouette.',
     surface: 'light',
     badge: 'Client Work',
+  },
+  {
+    id: 'client-instagram-gif-edit',
+    title: 'Animated Instagram Post — GIF Edit',
+    subtitle: 'Client Social Media Motion Creative',
+    category: 'Instagram & Social',
+    mediaType: 'video',
+    src: '/videos/client-gif-edit.mp4',
+    client: 'Client · Instagram Post',
+    description:
+      'Smooth looping GIF-style motion graphic edited for a client Instagram post (3:4 vertical format), built to grab attention seamlessly in the feed.',
+    surface: 'light',
+    badge: 'Client Work',
+    featured: true,
+    loop: true,
   },
 
   // ---- VIDEO REELS & EDITS ----
