@@ -1632,3 +1632,48 @@ main {
     padding: 16px 40px;
   }
 }
+
+/* Landscape Video Showcase Overrides */
+.work-grid.is-video-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.work-grid.is-video-grid .work-media {
+  aspect-ratio: 16 / 9;
+  padding: 10px;
+}
+
+.lightbox-dialog.is-video {
+  width: min(1140px, 100%);
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.45fr);
+}
+
+.lightbox-dialog.is-video .lightbox-media {
+  min-height: 360px;
+  padding: 22px 54px;
+}
+
+.lightbox-dialog.is-video video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(82svh - 44px);
+  background: #000;
+}
+
+@media (max-width: 1080px) {
+  .work-grid.is-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .lightbox-dialog.is-video {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .work-grid.is-video-grid {
+    grid-template-columns: 1fr;
+  }
+}

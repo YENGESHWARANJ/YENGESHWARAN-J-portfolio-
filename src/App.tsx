@@ -450,7 +450,10 @@ function App() {
               </div>
 
               {filteredWorks.length > 0 ? (
-                <motion.div layout className="work-grid">
+                <motion.div
+                  layout
+                  className={`work-grid ${galleryFilter === 'Videos' ? 'is-video-grid' : ''}`}
+                >
                   <AnimatePresence mode="popLayout">
                     {filteredWorks.map((item, index) => (
                       <motion.article
@@ -876,7 +879,7 @@ function App() {
               aria-label={selectedWork.title}
             >
               <motion.div
-                className="lightbox-dialog"
+                className={`lightbox-dialog ${selectedWork.mediaType === 'video' ? 'is-video' : ''}`}
                 initial={{ opacity: 0, scale: 0.95, y: 14 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 10 }}
