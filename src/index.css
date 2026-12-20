@@ -6,7 +6,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: #09090d;
+  background: #f8f9fc;
 }
 
 body {
@@ -14,9 +14,9 @@ body {
   width: 100%;
   min-height: 100svh;
   overflow-x: hidden;
-  background: #09090d;
-  color: #f4f2ee;
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  background: #f8f9fc;
+  color: #0f172a;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -45,6 +45,6 @@ button, a, input, textarea {
 }
 
 ::selection {
-  background: rgba(228, 190, 122, 0.28);
-  color: #fff;
+  background: rgba(79, 70, 229, 0.16);
+  color: #1e1b4b;
 }

@@ -4,6 +4,17 @@ import tervproHiring from '../assets/creative/tervpro-hiring-poster.jpg'
 import ootyCollage from '../assets/creative/ooty-roadtrip-collage.jpg'
 import moddysCafe from '../assets/creative/moddys-cafe-post.jpg'
 import travelDiaries from '../assets/creative/travel-diaries-lovedale.jpg'
+import munnarTeaHills from '../assets/creative/munnar-tea-hills.jpg'
+import yathra2026Edit from '../assets/creative/yathra-2026-edit.jpg'
+import graceInGreens from '../assets/creative/grace-in-greens-munnar.jpg'
+import peaceMunnar from '../assets/creative/peace-munnar-collage.jpg'
+import munnarBusDoodle from '../assets/creative/munnar-bus-morning-doodle.jpg'
+import thanjavurThruMyLens from '../assets/creative/thanjavur-thru-my-lens.jpg'
+import somedayHomies from '../assets/creative/someday-somewhere-homies.jpg'
+import thanjavurSkyPigeons from '../assets/creative/thanjavur-sky-pigeons.jpg'
+import thanjavurFilmSunset from '../assets/creative/thanjavur-film-strip-sunset.jpg'
+import thanjavurHeritageFilm from '../assets/creative/thanjavur-heritage-film.jpg'
+import thanjavurLilyBirds from '../assets/creative/thanjavur-lily-birds-collage.jpg'
 import viyugamGold from '../assets/creative/viyugam-2k25-gold.jpg'
 import viyugamBlue from '../assets/creative/viyugam-2k25-blue.jpg'
 import onamPoster from '../assets/creative/onam-festival-poster.jpg'
@@ -37,24 +48,25 @@ export interface CreativeWork {
 
 export const creativeCategories: ('All' | CreativeCategory)[] = [
   'All',
-  'Poster Design',
   'Branding & Logo',
-  'Instagram & Social',
+  'Poster Design',
   'Invitation Design',
+  'Instagram & Social',
   'Videos',
 ]
 
 export const creativeWorks: CreativeWork[] = [
+  // ---- CLIENT BRANDING & POSTERS ----
   {
     id: 'dataminds-logo',
-    title: 'DATAMINDS — Official Department Logo',
-    subtitle: 'Department Inauguration Identity',
+    title: 'DATAMINDS — Department Logo',
+    subtitle: 'Official Inauguration Identity',
     category: 'Branding & Logo',
     mediaType: 'image',
     src: datamindsLogo,
     client: 'Bannari Amman Institute of Technology · Dept. of AI & DS',
     description:
-      'Original emblem logo designed for the inauguration of the DATAMINDS Association (Department of Artificial Intelligence and Data Science) at Bannari Amman Institute of Technology, pairing a laurel-framed shield, graduation cap, and geometric cube monogram.',
+      'Original emblem logo designed for the inauguration of the DATAMINDS Association (Department of Artificial Intelligence and Data Science) at Bannari Amman Institute of Technology.',
     surface: 'light',
     badge: 'Client Work',
     featured: true,
@@ -82,49 +94,10 @@ export const creativeWorks: CreativeWork[] = [
     src: tervproHiring,
     client: 'TervPro · Chennai',
     description:
-      'Corporate recruitment poster crafted for TervPro (Chennai) to advertise open creative roles — Content Manager, Graphic Designer, and Copywriter — with bold purple-and-charcoal visual hierarchy and clear application details.',
+      'Corporate recruitment poster crafted for TervPro (Chennai) to advertise open creative roles — Content Manager, Graphic Designer, and Copywriter — with bold purple visual hierarchy and clear application details.',
     surface: 'light',
     badge: 'Client Work',
     featured: true,
-  },
-  {
-    id: 'ooty-roadtrip-collage',
-    title: 'Ooty Road Trip — Visual Collage',
-    subtitle: 'Instagram Travel Story',
-    category: 'Instagram & Social',
-    mediaType: 'image',
-    src: ootyCollage,
-    client: 'Instagram · Travel Aesthetics',
-    description:
-      'Six-frame editorial travel collage capturing a Nilgiris drive through Ooty — forest canopies, café stops, hillside tracks, and misty mountain streams — anchored with hand-scripted golden typography.',
-    surface: 'light',
-    badge: 'Instagram',
-  },
-  {
-    id: 'moddys-cafe-post',
-    title: "Moddy's Café — Lifestyle Feature",
-    subtitle: 'Instagram Food & Café Post',
-    category: 'Instagram & Social',
-    mediaType: 'image',
-    src: moddysCafe,
-    client: "Instagram · Moddy's Ooty",
-    description:
-      "Warm polaroid-framed café post showcasing artisanal hot chocolate, latte art, and chocolate cake at Moddy's with soft drop shadows and custom brown script branding.",
-    surface: 'light',
-    badge: 'Instagram',
-  },
-  {
-    id: 'travel-diaries-lovedale',
-    title: 'Travel Diaries — Lovedale & Hills',
-    subtitle: 'Instagram Polaroid Spread',
-    category: 'Instagram & Social',
-    mediaType: 'image',
-    src: travelDiaries,
-    client: 'Instagram · Nilgiris Series',
-    description:
-      'Four-card stacked Polaroid layout highlighting Lovedale station, hillside chai moments, pine canopies, and green valley streams layered over a scenic mountain sky backdrop.',
-    surface: 'light',
-    badge: 'Instagram',
   },
   {
     id: 'viyugam-2k25-gold',
@@ -229,5 +202,230 @@ export const creativeWorks: CreativeWork[] = [
       'Bold monochrome circular emblem combining arched ROVEX display lettering with a stylized classic scooter front silhouette.',
     surface: 'light',
     badge: 'Client Work',
+  },
+
+  // ---- VIDEO REELS & EDITS ----
+  {
+    id: 'video-reel-01',
+    title: 'Travel Reel Edit — 01',
+    subtitle: 'Cinematic Short-Form Video',
+    category: 'Videos',
+    mediaType: 'video',
+    src: '/videos/reel-01.mp4',
+    client: 'Video Editing & Color Grading',
+    description:
+      'Short-form cinematic travel reel edited with rhythmic cuts, smooth transitions, and balanced color grading for social media.',
+    surface: 'dark',
+    badge: 'Video Reel',
+  },
+  {
+    id: 'video-reel-02',
+    title: 'Travel Reel Edit — 02',
+    subtitle: 'Visual Storytelling Edit',
+    category: 'Videos',
+    mediaType: 'video',
+    src: '/videos/reel-02.mp4',
+    client: 'Video Editing & Motion Cuts',
+    description:
+      'Atmospheric vertical reel highlighting scenic moments and candid motion shots paced for Instagram Reels.',
+    surface: 'dark',
+    badge: 'Video Reel',
+  },
+  {
+    id: 'video-reel-03',
+    title: 'Travel Reel Edit — 03',
+    subtitle: 'Highlight Montage',
+    category: 'Videos',
+    mediaType: 'video',
+    src: '/videos/reel-03.mp4',
+    client: 'Videography & Post-Production',
+    description:
+      'Dynamic montage edit capturing location transitions, framing variety, and crisp visual storytelling.',
+    surface: 'dark',
+    badge: 'Video Reel',
+  },
+
+  // ---- INSTAGRAM & SOCIAL CREATIVES ----
+  {
+    id: 'ooty-roadtrip-collage',
+    title: 'Ooty Road Trip — Visual Collage',
+    subtitle: 'Instagram Travel Story',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: ootyCollage,
+    client: 'Instagram · Travel Aesthetics',
+    description:
+      'Six-frame editorial travel collage capturing a Nilgiris drive through Ooty anchored with hand-scripted golden typography.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'munnar-tea-hills',
+    title: 'Munnar — Tea Hills Edition',
+    subtitle: 'Instagram Poster Edit',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: munnarTeaHills,
+    client: 'Instagram · Munnar Series',
+    description:
+      'Vibrant travel poster combining Malayalam calligraphy, directional highway signboards, lush tea plantations, and layered cutout portraiture.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'yathra-2026-edit',
+    title: 'Yathra 2026 — Swirl Edit',
+    subtitle: 'Conceptual Color-Splash Post',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: yathra2026Edit,
+    client: 'Instagram · Editorial Series',
+    description:
+      'Artistic monochrome-to-color split edit framed with swirl sky textures, Malayalam Yathra lettering, and minimal travel poetry.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'grace-in-greens-munnar',
+    title: 'Grace in Greens — Journal',
+    subtitle: 'Scrapbook Travel Edit',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: graceInGreens,
+    client: 'Instagram · Munnar Series',
+    description:
+      'Torn-paper journal aesthetic layering a map backdrop, floral cutouts, elevation compass phone mockup, and custom green typography.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'peace-munnar-collage',
+    title: 'Peace — Falls & Jeep Escape',
+    subtitle: 'Split-Frame Travel Poster',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: peaceMunnar,
+    client: 'Instagram · Munnar Series',
+    description:
+      'Clean dual-panel composition pairing misty waterfalls and an off-road hill jeep with vertical typography and a daisy accent.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'munnar-bus-morning-doodle',
+    title: 'Munnar Morning — Doodle Story',
+    subtitle: 'Illustrated Food & Road Collage',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: munnarBusDoodle,
+    client: 'Instagram · Lifestyle Series',
+    description:
+      'Playful illustrated story blending a misty KSRTC hill bus shot with hand-doodled chai, grilled corn, and breakfast vignettes.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'thanjavur-thru-my-lens',
+    title: 'Thanjavur — Thru My Lens',
+    subtitle: 'Heritage Script Poster',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: thanjavurThruMyLens,
+    client: 'Instagram · Heritage Series',
+    description:
+      'Dramatic twilight shot of Brihadeeswarar Temple paired with flowing white brush script, lotus accents, and portrait layering.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'someday-somewhere-homies',
+    title: 'Someday Somewhere — Crew',
+    subtitle: 'Group Travel Poster',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: somedayHomies,
+    client: 'Instagram · Friendship Series',
+    description:
+      'Misty hilltop group portrait finished with tall condensed display lettering, handwritten subtitle, and balanced atmospheric toning.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'thanjavur-sky-pigeons',
+    title: 'Thanjavur — Sky & Flight',
+    subtitle: 'Surreal Collage Edit',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: thanjavurSkyPigeons,
+    client: 'Instagram · Heritage Series',
+    description:
+      'Dreamy double-canvas composition suspending temple architecture against deep blue clouds with motion-blurred pigeons in flight.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'thanjavur-film-strip-sunset',
+    title: 'Thanjavur — Film Strip Sunset',
+    subtitle: '35mm Collage Spread',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: thanjavurFilmSunset,
+    client: 'Instagram · Heritage Series',
+    description:
+      'Warm orange swirl backdrop crossed by diagonal 35mm film strips mixing monochrome and golden-hour temple frames.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'thanjavur-heritage-film',
+    title: 'Thanjavur — Golden Heritage',
+    subtitle: 'Traditional Portrait Collage',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: thanjavurHeritageFilm,
+    client: 'Instagram · Heritage Series',
+    description:
+      'Layered temple silhouette blended with a 35mm film strip, lotus stems, sunflower detail, and drifting doves.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'thanjavur-lily-birds-collage',
+    title: 'Thanjavur — Lily & Wings',
+    subtitle: 'Moodboard Photo Collage',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: thanjavurLilyBirds,
+    client: 'Instagram · Heritage Series',
+    description:
+      'Editorial moodboard combining candid temple portraits, yellow water lilies, Brihadeeswarar gopuram, and soaring white birds.',
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'moddys-cafe-post',
+    title: "Moddy's Café — Lifestyle Feature",
+    subtitle: 'Instagram Food & Café Post',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: moddysCafe,
+    client: "Instagram · Moddy's Ooty",
+    description:
+      "Warm polaroid-framed café post showcasing artisanal hot chocolate, latte art, and chocolate cake at Moddy's.",
+    surface: 'light',
+    badge: 'Instagram',
+  },
+  {
+    id: 'travel-diaries-lovedale',
+    title: 'Travel Diaries — Lovedale & Hills',
+    subtitle: 'Instagram Polaroid Spread',
+    category: 'Instagram & Social',
+    mediaType: 'image',
+    src: travelDiaries,
+    client: 'Instagram · Nilgiris Series',
+    description:
+      'Four-card stacked Polaroid layout highlighting Lovedale station, hillside chai moments, pine canopies, and valley streams.',
+    surface: 'light',
+    badge: 'Instagram',
   },
 ]
