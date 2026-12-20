@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence, MotionConfig, useScroll, useSpring } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence, MotionConfig, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useForm } from 'react-hook-form'
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Download, Film, Mail, MapPin, Menu, Moon, Phone, Play, Sparkles, Sun, X, ExternalLink, CheckCircle2 } from 'lucide-react'
 import { profile } from './data/profile'
@@ -8,7 +8,6 @@ import { experience, education } from './data/experience'
 import { skillCategories } from './data/skills'
 import { creativeCategories, creativeWorks } from './data/creative'
 import type { CreativeCategory } from './data/creative'
-import './App.css'
 import './premium.css'
 import profilePhoto from './assets/WhatsApp Image 2026-12-19 at 10.30.40 AM.jpeg'
 
@@ -26,9 +25,16 @@ function App() {
   const [slideDir, setSlideDir] = useState(1)
   const [submitted, setSubmitted] = useState(false)
   const [roleIndex, setRoleIndex] = useState(0)
-  const [cursor, setCursor] = useState({ x: 0, y: 0 })
+  const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll()
   const progressScaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 })
+  const { scrollYProgress: heroScroll } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const portraitParallaxY = useTransform(heroScroll, [0, 1], [0, 64])
+  const auraParallaxY = useTransform(heroScroll, [0, 1], [0, -32])
+  const cursorX = useMotionValue(-100)
+  const cursorY = useMotionValue(-100)
+  const ringX = useSpring(cursorX, { stiffness: 260, damping: 26, mass: 0.5 })
+  const ringY = useSpring(cursorY, { stiffness: 260, damping: 26, mass: 0.5 })
   const { register, handleSubmit, reset, formState: { errors } } = useForm<{name:string,email:string,subject:string,message:string}>()
 
   useEffect(() => {
@@ -41,13 +47,16 @@ function App() {
 
   useEffect(() => {
     const roleTimer = window.setInterval(() => setRoleIndex(index => (index + 1) % 4), 2600)
-    const moveCursor = (event: MouseEvent) => setCursor({ x: event.clientX, y: event.clientY })
-    window.addEventListener('mousemove', moveCursor)
+    const moveCursor = (event: MouseEvent) => {
+      cursorX.set(event.clientX)
+      cursorY.set(event.clientY)
+    }
+    window.addEventListener('mousemove', moveCursor, { passive: true })
     return () => {
       window.clearInterval(roleTimer)
       window.removeEventListener('mousemove', moveCursor)
     }
-  }, [])
+  }, [cursorX, cursorY])
 
   const scrollTo = (label: string) => {
     document.getElementById(idFor(label))?.scrollIntoView({ behavior: 'smooth' })
@@ -97,12 +106,27 @@ function App() {
 
   return <MotionConfig reducedMotion="user"><div className={light ? 'site light' : 'site'}>
     <motion.div className="scroll-progress" style={{ scaleX: progressScaleX }} />
-    <motion.div className="cursor-dot" animate={{ x: cursor.x - 5, y: cursor.y - 5 }} transition={{ type:'tween', duration:.08 }} />
+    <motion.div className="cursor-dot" style={{ x: cursorX, y: cursorY, translateX: '-50%', translateY: '-50%' }} />
+    <motion.div className="cursor-ring" style={{ x: ringX, y: ringY, translateX: '-50%', translateY: '-50%' }} />
     <div className="grain"/><div className="orb orb-one"/><div className="orb orb-two"/>
     <nav className="navbar">
       <button className="brand" onClick={() => scrollTo('Home')} aria-label="Go to home"><span>YJ</span><b>YENGESH</b></button>
       <div className="nav-links">
-        {navItems.map(item => <button key={item} onClick={() => scrollTo(item)} className={active === idFor(item) ? 'active' : ''}>{item}</button>)}
+        {navItems.map(item => {
+          const isCurrent = active === idFor(item)
+          return (
+            <button key={item} onClick={() => scrollTo(item)} className={isCurrent ? 'active' : ''}>
+              {item}
+              {isCurrent && (
+                <motion.span
+                  layoutId="nav-active-line"
+                  className="nav-active-line"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                />
+              )}
+            </button>
+          )
+        })}
       </div>
       <div className="nav-actions">
         <button className="icon-btn" onClick={() => setLight(!light)} aria-label="Toggle theme">{light ? <Moon size={18}/> : <Sun size={18}/>}</button>
@@ -113,40 +137,48 @@ function App() {
     </nav>
 
     <main>
-      <section id="home" className="hero-section">
-        <motion.div className="hero-copy" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.8}}>
-          <p className="eyebrow"><span/> HELLO, I'M</p>
-          <h1>YENGESH<br/><em>WARAN J</em></h1>
-          <div className="role-line">
+      <section ref={heroRef} id="home" className="hero-section">
+        <div className="hero-copy">
+          <motion.p className="eyebrow" initial={{opacity:0,x:-18}} animate={{opacity:1,x:0}} transition={{duration:.65,ease:[0.22,1,0.36,1]}}><span/> HELLO, I'M</motion.p>
+          <h1>
+            <span className="line-clip">
+              <motion.span style={{display:'inline-block'}} initial={{y:'108%'}} animate={{y:'0%'}} transition={{duration:.78,delay:.08,ease:[0.22,1,0.36,1]}}>YENGESH</motion.span>
+            </span>
+            <span className="line-clip">
+              <motion.em initial={{y:'108%'}} animate={{y:'0%'}} transition={{duration:.82,delay:.18,ease:[0.22,1,0.36,1]}}>WARAN J</motion.em>
+            </span>
+          </h1>
+          <motion.div className="role-line" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.6,delay:.32,ease:[0.22,1,0.36,1]}}>
             <span>SOFTWARE ENGINEER</span>
             <i>/</i>
             <AnimatePresence mode="wait">
-              <motion.span key={roles[roleIndex]} initial={{opacity:0,y:8,filter:'blur(4px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} exit={{opacity:0,y:-8,filter:'blur(4px)'}} transition={{duration:.38}}>
+              <motion.span key={roles[roleIndex]} initial={{opacity:0,y:8,filter:'blur(4px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} exit={{opacity:0,y:-8,filter:'blur(4px)'}} transition={{duration:.36,ease:[0.22,1,0.36,1]}}>
                 {roles[roleIndex]}
               </motion.span>
             </AnimatePresence>
-          </div>
-          <p className="hero-description">{profile.intro}</p>
-          <div className="hero-actions">
+          </motion.div>
+          <motion.p className="hero-description" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.7,delay:.4,ease:[0.22,1,0.36,1]}}>{profile.intro}</motion.p>
+          <motion.div className="hero-actions" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.65,delay:.5,ease:[0.22,1,0.36,1]}}>
             <button className="btn primary" onClick={() => scrollTo('Projects')}>EXPLORE MY WORK <ArrowDown size={17}/></button>
             <button className="btn ghost" onClick={() => scrollTo('Contact')}><Download size={17}/> DOWNLOAD RESUME</button>
-          </div>
-          <button className="connect-link" onClick={() => scrollTo('Contact')}>LET'S CONNECT <ArrowUpRight size={16}/></button>
-        </motion.div>
-        <motion.div className="hero-visual" initial={{opacity:0,x:35}} animate={{opacity:1,x:0}} transition={{duration:.9,delay:.15}}>
-          <div className="portrait-frame">
+          </motion.div>
+          <motion.button className="connect-link" onClick={() => scrollTo('Contact')} initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.6,delay:.62}}>LET'S CONNECT <ArrowUpRight size={16}/></motion.button>
+        </div>
+        <motion.div className="hero-visual" initial={{opacity:0,scale:0.95,y:24}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.9,delay:.2,ease:[0.22,1,0.36,1]}}>
+          <motion.div className="portrait-aura" style={{ y: auraParallaxY }} aria-hidden="true"/>
+          <motion.div className="portrait-frame" style={{ y: portraitParallaxY }}>
             <div className="portrait-placeholder"><img src={profilePhoto} alt="Yengeshwaran J professional portrait"/><span>YENGESHWARAN J</span><small>FULL-STACK DEVELOPER</small></div>
             <div className="portrait-index">01 / PROFILE</div>
-          </div>
-          <div className="availability"><span/><b>AVAILABLE FOR OPPORTUNITIES</b></div>
-          <div className="social-rail"><a href={profile.linkedin} target="_blank" aria-label="LinkedIn"><ExternalLink/></a><a href={profile.github} target="_blank" aria-label="GitHub"><ExternalLink/></a><a href={`mailto:${profile.email}`} aria-label="Email"><Mail/></a></div>
+          </motion.div>
+          <motion.div className="availability" initial={{opacity:0,x:-16}} animate={{opacity:1,x:0}} transition={{duration:.6,delay:.68,ease:[0.22,1,0.36,1]}}><span/><b>AVAILABLE FOR OPPORTUNITIES</b></motion.div>
+          <motion.div className="social-rail" initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} transition={{duration:.6,delay:.74,ease:[0.22,1,0.36,1]}}><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><ExternalLink/></a><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><ExternalLink/></a><a href={`mailto:${profile.email}`} aria-label="Email"><Mail/></a></motion.div>
         </motion.div>
         <button className="scroll-indicator" onClick={() => scrollTo('About')}><span>SCROLL</span><ArrowDown size={16}/></button>
       </section>
 
       <section id="about" className="section about-section">
-        <div className="section-heading"><p>01 / INTRODUCTION</p><h2>THE PERSON<br/><em>BEHIND THE WORK</em></h2></div>
-        <motion.div className="about-grid" initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}}>
+        <motion.div className="section-heading" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.6,ease:[0.22,1,0.36,1]}}><p>01 / INTRODUCTION</p><h2>THE PERSON<br/><em>BEHIND THE WORK</em></h2></motion.div>
+        <motion.div className="about-grid" initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.65,ease:[0.22,1,0.36,1]}}>
           <p className="about-lead">{profile.about}</p>
           <div className="interest-panel"><p>INTERESTS</p><div><span>Full-stack development</span><span>Artificial Intelligence</span><span>IoT</span><span>Photography</span><span>Visual storytelling</span></div></div>
           <div className="goal-panel"><p>PROFESSIONAL DIRECTION</p><h3>Building useful technology where engineering meets creativity.</h3></div>
@@ -154,15 +186,47 @@ function App() {
       </section>
 
       <section id="skills" className="section">
-        <div className="section-heading"><p>02 / CAPABILITIES</p><h2>SKILLS &<br/><em>TOOLKIT</em></h2></div>
-        <div className="filter-row">{['All',...Object.keys(skillCategories)].map(filter => <button key={filter} className={skillFilter===filter?'active':''} onClick={() => setSkillFilter(filter)}>{filter}</button>)}</div>
+        <motion.div className="section-heading" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.6,ease:[0.22,1,0.36,1]}}><p>02 / CAPABILITIES</p><h2>SKILLS &amp;<br/><em>TOOLKIT</em></h2></motion.div>
+        <div className="filter-row">
+          {['All',...Object.keys(skillCategories)].map(filter => {
+            const isActive = skillFilter === filter
+            return (
+              <button key={filter} className={isActive ? 'active' : ''} onClick={() => setSkillFilter(filter)}>
+                {isActive && (
+                  <motion.span
+                    layoutId="skill-filter-pill"
+                    className="filter-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
+                <span className="filter-label">{filter}</span>
+              </button>
+            )
+          })}
+        </div>
         <motion.div layout className="skills-grid">
-          {Object.entries(skillCategories).filter(([category]) => skillFilter==='All'||skillFilter===category).map(([category,items]) => <motion.article layout key={category} className="skill-card"><div className="card-no">{String(Object.keys(skillCategories).indexOf(category)+1).padStart(2,'0')}</div><h3>{category}</h3><div>{items.map(item => <span key={item}>{item}</span>)}</div></motion.article>)}
+          <AnimatePresence mode="popLayout">
+            {Object.entries(skillCategories).filter(([category]) => skillFilter==='All'||skillFilter===category).map(([category,items]) => (
+              <motion.article
+                layout
+                key={category}
+                initial={{opacity:0,y:18,scale:0.97}}
+                animate={{opacity:1,y:0,scale:1}}
+                exit={{opacity:0,scale:0.95}}
+                transition={{type:'spring',stiffness:320,damping:26}}
+                className="skill-card"
+              >
+                <div className="card-no">{String(Object.keys(skillCategories).indexOf(category)+1).padStart(2,'0')}</div>
+                <h3>{category}</h3>
+                <div>{items.map(item => <span key={item}>{item}</span>)}</div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
         </motion.div>
       </section>
 
       <section id="projects" className="section">
-        <div className="section-heading"><p>03 / SELECTED WORK</p><h2>PROJECTS WITH<br/><em>PURPOSE</em></h2></div>
+        <motion.div className="section-heading" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.6,ease:[0.22,1,0.36,1]}}><p>03 / SELECTED WORK</p><h2>PROJECTS WITH<br/><em>PURPOSE</em></h2></motion.div>
         <div className="project-list">{projects.map(project => <motion.article className="project-card" key={project.name} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}}>
           <div className={`project-cover ${project.accent}`}>
             <div className="cover-grid"/><span>{project.kind}</span><strong>{project.number}</strong>
@@ -185,7 +249,7 @@ function App() {
       </section>
 
       <section id="experience" className="section">
-        <div className="section-heading"><p>04 / JOURNEY</p><h2>PROFESSIONAL<br/><em>EXPERIENCE</em></h2></div>
+        <motion.div className="section-heading" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.6,ease:[0.22,1,0.36,1]}}><p>04 / JOURNEY</p><h2>PROFESSIONAL<br/><em>EXPERIENCE</em></h2></motion.div>
         <div className="timeline">{experience.map((item,index)=> <motion.article key={item.company} initial={{opacity:0,x:-25}} whileInView={{opacity:1,x:0}} viewport={{once:true}} className="timeline-item"><div className="timeline-marker"><span>{String(index+1).padStart(2,'0')}</span></div><div className="timeline-card"><div className="timeline-card-top"><p>{item.start} — {item.end}</p><span className="completed-badge">✓ {item.status}</span></div><h3>{item.position}</h3><h4>{item.company}</h4>{item.location && <p className="company-location"><MapPin size={13}/>{item.location}</p>}<p className="company-description">{item.description}</p><div className="timeline-details"><div className="duration">{item.duration}</div>{item.website && <a className="company-link" href={item.website} target="_blank" rel="noreferrer">VISIT COMPANY <ExternalLink size={14}/></a>}</div><p className="responsibilities"><b>Responsibilities:</b> {item.responsibilities}</p></div></motion.article>)}</div>
       </section>
 
@@ -309,12 +373,12 @@ function App() {
       </section>
 
       <section id="education" className="section">
-        <div className="section-heading"><p>06 / EDUCATION</p><h2>ACADEMIC<br/><em>FOUNDATION</em></h2></div>
-        <div className="education-grid">{education.map((item,index)=><motion.article key={item.level} className="education-card" initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><div className="education-index">0{index+1}</div><p>{item.level}</p><h3>{item.course}</h3><h4>{item.institution}</h4><div className="education-meta"><span>{item.date}</span><b>{item.result}</b></div></motion.article>)}</div>
+        <motion.div className="section-heading" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.6,ease:[0.22,1,0.36,1]}}><p>06 / EDUCATION</p><h2>ACADEMIC<br/><em>FOUNDATION</em></h2></motion.div>
+        <div className="education-grid">{education.map((item,index)=><motion.article key={item.level} className="education-card" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.55,delay:index*0.08,ease:[0.22,1,0.36,1]}}><div className="education-index">0{index+1}</div><p>{item.level}</p><h3>{item.course}</h3><h4>{item.institution}</h4><div className="education-meta"><span>{item.date}</span><b>{item.result}</b></div></motion.article>)}</div>
       </section>
 
       <section id="contact" className="section contact-section">
-        <div className="section-heading"><p>07 / START A CONVERSATION</p><h2>LET'S BUILD<br/><em>SOMETHING GREAT.</em></h2></div>
+        <motion.div className="section-heading" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.6,ease:[0.22,1,0.36,1]}}><p>07 / START A CONVERSATION</p><h2>LET'S BUILD<br/><em>SOMETHING GREAT.</em></h2></motion.div>
         <div className="contact-grid">
           <div className="contact-details">
             <p>I'M OPEN TO INTERNSHIPS, COLLABORATIONS AND CREATIVE OPPORTUNITIES.</p>
