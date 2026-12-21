@@ -222,6 +222,20 @@ export const creativeWorks: CreativeWork[] = [
 
   // ---- VIDEO REELS & EDITS ----
   {
+    id: 'tervpro-hiring-video',
+    title: 'TervPro Chennai — Hiring Promo Video',
+    subtitle: 'Client Recruitment Motion Reel',
+    category: 'Videos',
+    mediaType: 'video',
+    src: '/videos/tervpro-hiring-video.mp4',
+    client: 'TervPro · Chennai',
+    description:
+      'Promotional hiring video created for TervPro (Chennai) to announce open roles and attract creative talent across social media.',
+    surface: 'dark',
+    badge: 'Client Work',
+    featured: true,
+  },
+  {
     id: 'video-reel-01',
     title: 'Travel Reel Edit — 01',
     subtitle: 'Cinematic Short-Form Video',
